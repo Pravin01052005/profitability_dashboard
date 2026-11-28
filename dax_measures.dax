@@ -1,0 +1,18 @@
+-- 1. Total Revenue
+Total Revenue = SUM(Sales[Revenue])
+
+-- 2. Total Cost
+Total Cost = SUM(Sales[Cost])
+
+-- 3. Gross Profit
+Gross Profit = [Total Revenue] - [Total Cost]
+
+-- 4. Profit Margin (%)
+Profit Margin = DIVIDE([Gross Profit], [Total Revenue], 0)
+
+-- 5. Year-over-Year (YoY) Revenue Growth
+YoY Revenue Growth = 
+VAR CurrentYearRevenue = [Total Revenue]
+VAR PreviousYearRevenue = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Calendar'[Date]))
+RETURN
+DIVIDE(CurrentYearRevenue - PreviousYearRevenue, PreviousYearRevenue, 0)
